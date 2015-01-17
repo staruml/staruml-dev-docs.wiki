@@ -107,7 +107,7 @@ Repository.select("Book.attributes");
 // returns elements in 'attributes' field of an element named "Book": [ISBN, title, summary, publisher]
 
 Repository.select("@UMLAttribute[type=String]");
-// returns elements of type.UMLAttribute only if whose 'type' field has "String" value.
+// returns elements of type.UMLAttribute only if whose 'type' field has "String" value :[ISBN, title, summary, publisher, name, biography]
 ```
 
 ## Accessing Meta-class
