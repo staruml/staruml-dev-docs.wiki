@@ -93,7 +93,7 @@ Restart StarUML and then check whether your extension is properly shown in __Ext
 
 ## Distribute your extension
 
-To allow other users to install your extension:
+To allow other users to install your extension, there are several possible ways:
 
 1. Distribute as ZIP archive. Zip the extension folder `HelloWorld` as `HelloWorld.zip` and just unzip the file in other user's the extensions folder explained above.
 2. Distribute via Github URL. Users can install from Github URL. In __Extension Manager__, click __Install from URL__ and enter the Github URL (e.g. `https://github.com/staruml/HelloWorld`) and press __Install__ button.
