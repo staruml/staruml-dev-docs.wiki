@@ -43,11 +43,56 @@ The obtained element is just a Javascript object, so you can access to any field
 
 ## Inspect elements
 
-요소를 console.log에 찍어서 살펴라.
+Then, how can we know which classes of elements are available and which attributes or operations are available for each class of elements? You can find documentations of the metamodel at [Metamodel documentation](http://starumldocs-7a0.kxcdn.com/2.0.0/metamodel/) or additionally at [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/).
 
+You can access to any elements via the top-level project.
+
+```javascript
+console.log(project.name); // "Book Sample"
+
+var model = project.ownedElements[0];
+console.log(model.name); // "Model"
+
+var mainDiagram = model.ownedElements[0]; 
+console.log(mainDiagram.name); // "Main"
+
+var book = model.ownedElements[1];
+var author = model.ownedElements[2];
+console.log(book.name); // "Book"
+console.log(author.name); // "Author"
+
+var association = book.ownedElements[0];
+console.log(association.name); // "wrote"
+console.log(association.end1.name); // "publications"
+console.log(association.end1.multiplicity); // "1..*"
+console.log(association.end2.name); // "authors"
+console.log(association.end2.multiplicity); // "1..*"
+
+var bookISBN = book.attributes[0];
+console.log(bookISBN.name); // "ISBN"
+console.log(bookISBN.type); // "String"
+console.log(bookISBN.visibility); // "public"
+console.log(bookISBN.isID); // true
+```
+
+All available classes are in a global object `type`. So you can see all the classes by following code.
+
+```javascript
+console.log(type);
+console.log(project instanceof type.Project); // true
+```
 ## Query elements
 
-Repository.select() 로 쿼리를 날려라.
+
+
+## Accessing Meta-class
+
+Meta-classes are also available in a global object `meta` for each classes.
+
+```javascript
+console.log(meta);
+```
+
 
 ## Selected elements
 
