@@ -95,10 +95,10 @@ Following are several examples for query expression. To see the full specificati
 
 ```javascript
 Repository.select("@Project");
-// returns all elements of type.Project: [Project]
+// returns elements of type.Project: [Project]
 
 Repository.select("@UMLClass");
-// returns all elements of type.UMLClass: [Book, Author]
+// returns elements of type.UMLClass: [Book, Author]
 
 Repository.select("Model::Book");
 // returns elements named "Book" contained by an element named "Model": [Book]
@@ -107,7 +107,7 @@ Repository.select("Book.attributes");
 // returns elements in 'attributes' field of an element named "Book": [ISBN, title, summary, publisher]
 
 Repository.select("@UMLAttribute[type=String]");
-// returns elements of type.UMLAttribute only if whose 'type' field has "String" value :[ISBN, title, summary, publisher, name, biography]
+// returns elements of type.UMLAttribute only if whose 'type' field has "String" value: [ISBN, title, summary, publisher, name, biography]
 ```
 
 ## Accessing Meta-class
