@@ -1,6 +1,10 @@
 # Accessing Metadata
 
-## Get a top-level project.
+
+
+![Book Sample](https://github.com/niklauslee/staruml-dev-docs/blob/master/images/Book-sample.png?raw=true)
+
+## Get a top-level project
 
 ProjectManager.getProject() 로 가져와라.
 
