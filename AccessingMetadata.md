@@ -18,38 +18,18 @@ And then, get a reference to the top-level project element and print in console.
 
 ```javascript
 var project = ProjectManager.getProject();
-console.log(project);
+console.log(project.name); // "Book Sample"
 ```
 
-You will see the project element in the console like as follow:
-
-```
-Project {
-  _id: "..."
-  _parent: null
-  author: ""
-  company: ""
-  copyright: ""
-  documentation: ""
-  name: "Book Sample"
-  ownedElements: Array[1]
-  tags: Array[0]
-  version: ""
-  ...
-}
-```
-
-The obtained element is just a Javascript object, so you can access to any fields such as `project.name` or `project.ownedElements[0]`.
+The obtained element is just a Javascript object, so you can access to any fields such as `project.name` or `project.ownedElements[0]`. Printing the element itself in console like `console.log(project)` is helpful to get all information about the element.
 
 ## Inspect elements
 
 Then, how can we know which classes of elements are available and which attributes or operations are available for each class of elements? You can find documentations of the metamodel at [Metamodel documentation](http://starumldocs-7a0.kxcdn.com/2.0.0/metamodel/) or additionally at [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/).
 
-You can access to any elements via the top-level project.
+You can access to any elements via the top-level project. Containment structure is shown in __Explorer__ of the above capture image.
 
 ```javascript
-console.log(project.name); // "Book Sample"
-
 var model = project.ownedElements[0];
 console.log(model.name); // "Model"
 
@@ -75,15 +55,60 @@ console.log(bookISBN.visibility); // "public"
 console.log(bookISBN.isID); // true
 ```
 
-All available classes are in a global object `type`. So you can see all the classes by following code.
+So far we inspected model elements only, now you will see the view elements contained by the diagram __Main__.
 
 ```javascript
-console.log(type);
-console.log(project instanceof type.Project); // true
+var bookView = mainDiagram.ownedViews[0];
+console.log(bookView.left); // 32
+console.log(bookView.top); // 20
+console.log(bookView.width); // 114
+console.log(bookView.height); // 103
+console.log(bookView.fillColor); // "#ffffff"
+console.log(bookView.model.name); // "Book"
+console.log(bookView.model === book); // true
+
+var authorView = mainDiagram.ownedViews[1];
+...
 ```
+
+Each element has a corresponding Javascript class definition. The class definitions are in a global variable `type`.
+
+```javascript
+console.log(project instanceof type.Project); // true
+console.log(model instanceof type.UMLModel); // true
+console.log(mainDiagram instanceof type.UMLClassDiagram); // true
+console.log(book instanceof type.UMLClass); // true
+console.log(bookISBN instanceof type.UMLAttribute); // true
+console.log(association instanceof type.UMLAssociation); // true
+console.log(bookView instanceof type.UMLClassView); // true
+```
+
 ## Query elements
 
+Accessing elements from the top-level project is very inconvenient and tedious. How can we get all elements of `UMLClass` type? To retrieve elements easily, StarUML provides a very simple query expression. In order to query elements we first need a __Repository__ module.
 
+```javascript
+var Repository = app.getModule('core/Repository');
+```
+
+Following are several examples for query expression. To see the full specification of query expression, refer to https://github.com/staruml/metadata-json/wiki/SelectorExpression.
+
+```javascript
+Repository.select("@Project");
+// returns all elements of type.Project: [Project]
+
+Repository.select("@UMLClass");
+// returns all elements of type.UMLClass: [Book, Author]
+
+Repository.select("Model::Book");
+// returns elements named "Book" contained by an element named "Model": [Book]
+
+Repository.select("Book.attributes");
+// returns elements in 'attributes' field of an element named "Book": [ISBN, title, summary, publisher]
+
+Repository.select("@UMLAttribute[type=String]");
+// returns elements of type.UMLAttribute only if whose 'type' field has "String" value.
+```
 
 ## Accessing Meta-class
 
