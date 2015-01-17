@@ -110,16 +110,20 @@ Repository.select("@UMLAttribute[type=String]");
 // returns elements of type.UMLAttribute only if whose 'type' field has "String" value: [ISBN, title, summary, publisher, name, biography]
 ```
 
-## Accessing Meta-class
-
-Meta-classes are also available in a global object `meta` for each classes.
-
-```javascript
-console.log(meta);
-```
-
-
 ## Selected elements
 
-선택된 뷰 요소와 모델 요소를 가져와라.
+Users can select elements in a diagram or in __Explorer_. Sometimes we may need to access only the selected elements. To get selected elements we need __SelectionManager__ module.
 
+```javascript
+var SelectionManager = app.getModule('engine/SelectionManager');
+```
+
+Before to get detail, we need to distinguish between __selected views__ and __selected models__. If you select the __Book__ class in a diagram, then there are a selected view (`UMLClassView`) and a selected model (`UMLClass`). If you select the __Author__ class in __Explorer__, then there is a selected model (`UMLClass`) and no selected views.
+
+We can access to selected elements using __SelectionManager__ as following:
+
+```javascript
+var selectedViews = SelectionManager.getSelectedViews();
+var selectedModels = SelectionManager.getSelectedModels();
+var selected = SelectionManager.getSelected(); // === selectedModels[0]
+```
