@@ -8,7 +8,38 @@ In the following sections, we will use an example software model as shown in the
 
 ## Get a top-level project
 
-ProjectManager.getProject() 로 가져와라.
+First we will access to the top-level project element. To do this, we need to load __ProjectManager__ module. Note that all Javascript code examples can be executed in console (select __Debug > Show DevTools__ and then click __Console__ tab).
+
+```javascript
+var ProjectManager = app.getModule('engine/ProjectManager');
+```
+
+And then, get a reference to the top-level project element and print in console.
+
+```javascript
+var project = ProjectManager.getProject();
+console.log(project);
+```
+
+You will see the project element in the console like as follow:
+
+```
+Project {
+  _id: "..."
+  _parent: null
+  author: ""
+  company: ""
+  copyright: ""
+  documentation: ""
+  name: "Book Sample"
+  ownedElements: Array[1]
+  tags: Array[0]
+  version: ""
+  ...
+}
+```
+
+The obtained element is just a Javascript object, so you can access to any fields such as `project.name` or `project.ownedElements[0]`.
 
 ## Inspect elements
 
