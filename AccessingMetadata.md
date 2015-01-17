@@ -112,7 +112,7 @@ Repository.select("@UMLAttribute[type=String]");
 
 ## Selected elements
 
-Users can select elements in a diagram or in __Explorer_. Sometimes we may need to access only the selected elements. To get selected elements we need __SelectionManager__ module.
+Users can select elements in a diagram or in __Explorer__. Sometimes we may need to access only the selected elements. To get selected elements we need __SelectionManager__ module.
 
 ```javascript
 var SelectionManager = app.getModule('engine/SelectionManager');
