@@ -1,6 +1,5 @@
-# Accessing Metadata
-
-In this chapter, we're going to learn how to access metadata. Before you read this chapter, you need to have clear understanding of the difference between software model and diagram as well as model elements and view elements. If you don't know about this, please read [this](http://docs.staruml.io/en/latest/basic-concepts.html) first.
+# Accessing Elements
+In this chapter, we're going to learn how to access elements. Before you read this chapter, you need to have clear understanding of the difference between software model and diagram as well as model elements and view elements. If you don't know about this, please read [this](http://docs.staruml.io/en/latest/basic-concepts.html) first.
 
 In the following sections, we will use an example software model as shown in the below figure. Actual model file can be obtained from here: https://github.com/staruml/staruml-dev-docs/blob/master/samples/Book.mdj. There are two classes __Book__ and __Author__ and a association __wrote__ connecting between the two classes. In addition, there is a diagram named __Main__ which containing three view elements, each corresponds to __Book__, __Author__, __wrote__ respectively. All these elements and a diagram are contained by a model named __Model__ which is also contained by the top-level project element named __Book Sample__.
 
