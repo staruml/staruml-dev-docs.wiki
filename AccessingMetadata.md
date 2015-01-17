@@ -2,7 +2,7 @@
 
 
 
-![Book Sample](https://github.com/niklauslee/staruml-dev-docs/blob/master/images/Book-sample.png?raw=true)
+![Book Sample](https://github.com/staruml/staruml-dev-docs/blob/master/images/Book-sample.png?raw=true)
 
 ## Get a top-level project
 
