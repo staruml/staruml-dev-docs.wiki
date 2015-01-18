@@ -2,7 +2,7 @@
 
 In this chapter, we're going to learn how to make commands and to add menu items in __Menu Bar__ or in __Context Menus__.
 
-## Make a command
+## Making a command
 
 A command is an execution unit that can be called by menu item, keyboard shortcuts or subparts of applications. All menu items such as __File > Open...__, __Edit > Copy__ have corresponding commands. So you must make a command first before to add a menu item. As shown in [Getting Started](GettingStarted), we will make a simple command showing a message in alert dialog.
 
@@ -75,7 +75,97 @@ promise.fail(function () {
 });
 ```
 
-## Add menus and menu items in Menu Bar
+## Adding menus and menu items in Menu Bar
 
-## Add menu items in Context Menus
+Now we're going to add menus in __Menu Bar__ with the commands we've defined. __Menu Bar__ is typically placed in the top of the window of StarUML except Mac OS X which placing on the top of the entire screen. 
+
+Before we extending menus we need to distinguish _Menu_ and _Menu Item_.
+_Menu_ is top-level menu in the __Menu Bar__ such as __File__, __Edit__, __View__ while _Menu Item_ is sub item of the menu such as __File > New__, __Edit > Undo__, __Format > Font...__, etc. Typically _Menu Item_ have a corresponding command but _Menu_ don't have. 
+
+> Extending menus and menu items may be effected immediately when you run codes in console.
+> It is better to run codes about menus in the form of an extension shown in [Getting Started](GettingStarted).
+
+We will add a top-level menu __Top Level Menu__ and two menu items __Sub Menu Item 1__, __Sub Menu Item 2__. A shortcut key (`Ctrl+Shift+Q`, `Cmd+Shift+Q` for Mac) will be assigned to __Sub Menu Item 1__.
+
+```javascript
+define(function (require, exports, module) {
+    "use strict";
+
+    var Commands       = app.getModule("command/Commands"),
+        CommandManager = app.getModule("command/CommandManager"),
+        MenuManager    = app.getModule("menu/MenuManager");
+
+    // Define commands
+    var CMD_TOPLEVEL      = "top-level",
+    	CMD_TOPLEVEL_SUB1 = "top-level.sub1",
+    	CMD_TOPLEVEL_SUB2 = "top-level.sub2";
+
+    CommandManager.register("Top Level Menu",  CMD_TOPLEVEL, CommandManager.doNothing);
+    CommandManager.register("Sub Menu Item 1", CMD_TOPLEVEL_SUB1, function () { console.log("sub1 selected"); });
+    CommandManager.register("Sub Menu Item 2", CMD_TOPLEVEL_SUB2, function () { console.log("sub2 selected"); });
+
+    // Add a menu at top-level
+    var topLevelMenu = MenuManager.addMenu(CMD_TOPLEVEL);
+
+    // Add two menu items under the top-level
+    topLevelMenu.addMenuItem(CMD_TOPLEVEL_SUB1, ["Ctrl-Shift-Q"]); // Assign shortcut key to the menu item
+    topLevelMenu.addMenuDivider(); // Add a divider between the two sub menu items.
+    topLevelMenu.addMenuItem(CMD_TOPLEVEL_SUB2);
+});
+```
+
+### Adding menu items to an existing menu
+
+You can add menu items to an existing menu such as __File__, __Edit__, __Tools__, etc.
+
+```javascript
+define(function (require, exports, module) {
+    "use strict";
+
+    var Commands       = app.getModule("command/Commands"),
+        CommandManager = app.getModule("command/CommandManager"),
+        MenuManager    = app.getModule("menu/MenuManager");
+
+    // Define commands
+    var CMD_SUB1 = "file.sub1";
+    CommandManager.register("Sub Menu Item 1", CMD_SUB1, function () { console.log("sub1 selected"); });
+
+    // Get the "File" menu
+    var fileMenu = MenuManager.getMenu(Commands.FILE);
+
+    // Add a menu item under "File" menu
+    fileMenu.addMenuItem(CMD_SUB1);
+});
+```
+
+### Adding menu items at expected position
+
+Typically new menu or menu items are appended to the last. How can we add menu or menu items at expected position? Here is an example adding a menu item at directly after __File > Close__. You may use other position parameters such as `MenuManager.BEFORE`, `MenuManager.AFTER`, `MenuManager.FIRST`, `MenuManager.LAST`.
+
+```javascript
+define(function (require, exports, module) {
+    "use strict";
+
+    var Commands       = app.getModule("command/Commands"),
+        CommandManager = app.getModule("command/CommandManager"),
+        MenuManager    = app.getModule("menu/MenuManager");
+
+    // Define commands
+    var CMD_SUB1 = "file.sub1";
+    CommandManager.register("Sub Menu Item 1", CMD_SUB1, function () { console.log("sub1 selected"); });
+
+    // Get the "File" menu
+    var fileMenu = MenuManager.getMenu(Commands.FILE);
+
+    // Add a menu item after "File > Close" menu
+    fileMenu.addMenuItem(CMD_SUB1, null, MenuManager.AFTER, Commands.FILE_CLOSE);
+});
+```
+
+## Adding menu items in Context Menus
+
+### Adding menu items in existing Context Menu
+
+### Adding a new Context Menu
+
 
