@@ -217,4 +217,28 @@ Click mouse right click on diagram area, you will see the added menu item in the
 
 ### Adding a new Context Menu
 
-> TODO...
+Even StarUML allows to add a new Context Menu for a specific HTML element. In here, instead of adding new HTML element we will use an existing HTML element, __StatusBar__, which don't have any __Context Menu__.
+
+__StatusBar__ is defined as a DIV element like as `<div id="statusbar" ...></div>`. You can find in __Elements__ tab of __DevTools__ (__Debug > Show DevTools__). We can add a new Context Menu having only one menu item for __StatusBar__ as follow:
+
+```javascript
+define(function (require, exports, module) {
+    "use strict";
+
+    var CommandManager = app.getModule("command/CommandManager"),
+        ContextMenuManager = app.getModule("menu/ContextMenuManager");
+
+    // Define a command
+    var CMD_CONTEXT_SUB1 = "myextension.sub1";
+    CommandManager.register("Sub Menu Item 1", CMD_CONTEXT_SUB1, function () { console.log("sub1 selected"); });
+
+    // Define a new Context Menu for StatusBar
+    var CONTEXT_MENU = "statusbar-context-menu";
+    var contextMenu = ContextMenuManager.addContextMenu(CONTEXT_MENU, "#statusbar");
+
+    // Add a menu item to the new Context Menu
+    contextMenu.addMenuItem(CMD_CONTEXT_SUB1);
+});
+```
+
+Click mouse right click on __StatusBar__, you will see the new __Context Menu__.
