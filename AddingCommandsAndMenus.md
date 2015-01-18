@@ -6,10 +6,10 @@ In this chapter, we're going to learn how to make commands and to add menu items
 
 A command is an execution unit that can be called by menu item, keyboard shortcuts or subparts of applications. All menu items such as __File > Open...__, __Edit > Copy__ have corresponding commands. So you must make a command first before to add a menu item. As shown in [Getting Started](GettingStarted), we will make a simple command showing a message in alert dialog.
 
-First you have to defined an unique ID for a command. We will add a menu item under __Tools__ menu, so we defined as `"tools.helloworld"`. If you make an extension supports PHP code generator, then `"php.generate"` or `"yourID.php.generate"` are good candidates for command ID.
+First you have to defined an unique ID for a command. We will add a menu item under __Tools__ menu, so we defined as `"myextension.helloworld"`. If you make an extension supports PHP code generator, then `"php.generate"` or `"myextension.php.generate"` are good candidates for command ID.
 
 ```javascript
-var CMD_HELLOWORLD = "tools.helloworld";
+var CMD_HELLOWORLD = "myextension.helloworld";
 ```
 
 And then, we will define a handler function that will be executed when the command is called.
@@ -98,9 +98,9 @@ define(function (require, exports, module) {
         MenuManager    = app.getModule("menu/MenuManager");
 
     // Define commands
-    var CMD_TOPLEVEL      = "top-level",
-    	CMD_TOPLEVEL_SUB1 = "top-level.sub1",
-    	CMD_TOPLEVEL_SUB2 = "top-level.sub2";
+    var CMD_TOPLEVEL      = "myextension.top-level",
+    	CMD_TOPLEVEL_SUB1 = "myextension.top-level.sub1",
+    	CMD_TOPLEVEL_SUB2 = "myextension.top-level.sub2";
 
     CommandManager.register("Top Level Menu",  CMD_TOPLEVEL, CommandManager.doNothing);
     CommandManager.register("Sub Menu Item 1", CMD_TOPLEVEL_SUB1, function () { console.log("sub1 selected"); });
@@ -129,7 +129,7 @@ define(function (require, exports, module) {
         MenuManager    = app.getModule("menu/MenuManager");
 
     // Define commands
-    var CMD_SUB1 = "file.sub1";
+    var CMD_SUB1 = "myextension.sub1";
     CommandManager.register("Sub Menu Item 1", CMD_SUB1, function () { console.log("sub1 selected"); });
 
     // Get the "File" menu
@@ -153,7 +153,7 @@ define(function (require, exports, module) {
         MenuManager    = app.getModule("menu/MenuManager");
 
     // Define commands
-    var CMD_SUB1 = "file.sub1";
+    var CMD_SUB1 = "myextension.sub1";
     CommandManager.register("Sub Menu Item 1", CMD_SUB1, function () { console.log("sub1 selected"); });
 
     // Get the "File" menu
@@ -164,10 +164,36 @@ define(function (require, exports, module) {
 });
 ```
 
+### Changing status of menus and menu items
+
+...
+
 ## Adding menu items in Context Menus
+
+Basically extending __Context Menu__ is same with __Menu Bar__. Only you need is to determine which __Context Menu__ will be extended. There are three predefined __Context Menus__ for __Diagram__ area, __Explorer__ view, and __Working Diagrams__ view. We're going to add menu items to a predefined Context Menu.
+
+Add an menu item to the __Context Menu__ of __Diagram__ area as follow:
+
+```javascript
+define(function (require, exports, module) {
+    "use strict";
+
+    var CommandManager     = app.getModule("command/CommandManager"),
+        DefaultMenus       = app.getModule("menu/DefaultMenus"),
+        ContextMenuManager = app.getModule("menu/ContextMenuManager");
+
+    // Define a command
+    var CMD_CONTEXT_SUB1 = "myextension.sub1";
+    CommandManager.register("Sub Menu Item 1", CMD_CONTEXT_SUB1, function () { console.log("sub1 selected"); });
+
+    // Get the Context Menu of Diagram area
+    var contextMenu = ContextMenuManager.getContextMenu(DefaultMenus.contextMenus.DIAGRAM);
+
+    // Add a menu item to the Context Menu
+    contextMenu.addMenuItem(CMD_CONTEXT_SUB1);
+});
+```
 
 ### Adding menu items in existing Context Menu
 
 ### Adding a new Context Menu
-
-
