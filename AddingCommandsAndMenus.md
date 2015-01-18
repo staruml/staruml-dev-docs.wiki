@@ -85,7 +85,9 @@ _Menu_ is top-level menu in the __Menu Bar__ such as __File__, __Edit__, __View_
 > Extending menus and menu items may be effected immediately when you run codes in console.
 > It is better to run codes about menus in the form of an extension shown in [Getting Started](GettingStarted).
 
-We will add a top-level menu __Top Level Menu__ and two menu items __Sub Menu Item 1__, __Sub Menu Item 2__. A shortcut key (`Ctrl+Shift+Q`, `Cmd+Shift+Q` for Mac) will be assigned to __Sub Menu Item 1__.
+We will add a top-level menu __Top Level Menu__ and two menu items __Sub Menu Item 1__, __Sub Menu Item 2__.
+
+You can also assign shortcut keys to menu items. In here, a shortcut key (`Ctrl+Shift+Q`, `Cmd+Shift+Q` for Mac) will be assigned to __Sub Menu Item 1__.
 
 ```javascript
 define(function (require, exports, module) {
