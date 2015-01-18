@@ -5,7 +5,7 @@ In the following sections, we will use an example software model as shown in the
 
 ![Book Sample](https://github.com/staruml/staruml-dev-docs/blob/master/images/Book-sample.png?raw=true)
 
-## Get a top-level project
+## Getting a top-level project
 
 First we will access to the top-level project element. To do this, we need to load __ProjectManager__ module. Note that all Javascript code examples can be executed in console (select __Debug > Show DevTools__ and then click __Console__ tab).
 
@@ -22,7 +22,7 @@ console.log(project.name); // "Book Sample"
 
 The obtained element is just a Javascript object, so you can access to any fields such as `project.name` or `project.ownedElements[0]`. Printing the element itself in console like `console.log(project)` is helpful to get all information about the element.
 
-## Inspect elements
+## Inspecting elements
 
 Then, how can we know which classes of elements are available and which attributes or operations are available for each class of elements? You can find documentations of the metamodel at [Metamodel documentation](http://starumldocs-7a0.kxcdn.com/2.0.0/metamodel/) or additionally at [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/).
 
@@ -82,7 +82,7 @@ console.log(association instanceof type.UMLAssociation); // true
 console.log(bookView instanceof type.UMLClassView); // true
 ```
 
-## Query elements
+## Retrieving elements by queries
 
 Accessing elements from the top-level project is very inconvenient and tedious. How can we get all elements of `UMLClass` type? To retrieve elements easily, StarUML provides a very simple query expression. In order to query elements we first need a __Repository__ module.
 
