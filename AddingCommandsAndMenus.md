@@ -164,9 +164,28 @@ define(function (require, exports, module) {
 });
 ```
 
-### Changing status of menus and menu items
+### Changing status of menu items
 
-...
+Each menu item has status such as _checked_, _enabled_, and _visible_. Here we're going to show how to change the status of an existing menu item __Edit > Select All__. You will be able to see the changed status in the both __Menu Bar__ and __Context Menu__.
+
+> Currently _visible_ status may not be affected in __Menu Bar__. Instead, _enabled_ status will be changed.
+
+```javascript
+// Get the menu item "Edit > Select All"
+var cmd = CommandManager.get(Commands.EDIT_SELECT_ALL); // or "edit.selectAll"
+
+// Change checked status
+cmd.setChecked(true); // cmd.setChecked(false);
+
+// Change enabled status
+cmd.setEnabled(false); // cmd.setEnabled(true);
+
+// Change visible status
+cmd.setVisible(false); // cmd.setVisible(true);
+
+// Change the command name
+cmd.setName("New Title");
+```
 
 ## Adding menu items in Context Menus
 
@@ -194,6 +213,8 @@ define(function (require, exports, module) {
 });
 ```
 
-### Adding menu items in existing Context Menu
+Click mouse right click on diagram area, you will see the added menu item in the __Context Menu__.
 
 ### Adding a new Context Menu
+
+> TODO...
