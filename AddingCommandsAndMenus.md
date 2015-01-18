@@ -48,7 +48,31 @@ CommandManager.execute(Commands.FILE_OPEN); // === CommandManager.execute("file.
 Assume that you need to define a command that get some information by using HTTP request to a particular URL. This command is asynchronous. Waiting some actions from users or reading files using asynchronously APIs are also kinds of asynchronous commands. To define an asynchronous commmand, we have to use __Promise__ provided by JQuery.
 
 ```javascript
+function handleAsynchronous() {
+    var result = new $.Deferred(); // create Deferred object
+    $.ajax({
+        url: "...",
+        success: function (data) {
+            result.resolve(data); // call result.resolve when task complete
+        },
+        error: function (err) {
+            result.reject(err); // call result.reject when task failed
+        }
+    });
+    return result.promise(); // return Promise object
+}
+```
 
+If you want to do something after an asynchronous command succeed or failed, use returned Promise object.
+
+```javascript
+var promise = CommandManager.execute(Commands.FILE_OPEN);
+promise.done(function () {
+    console.log("command complete");
+});
+promise.fail(function () {
+    console.log("command failed");
+});
 ```
 
 ## Add menus and menu items in Menu Bar
