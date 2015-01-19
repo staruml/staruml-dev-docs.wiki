@@ -230,6 +230,8 @@ dlg.done(function (buttonId, selected) {
 }); 
 ```
 
+![ElementPickerDialog](https://github.com/staruml/staruml-dev-docs/blob/master/images/ElementPickerDialog.png?raw=true)
+
 Or, you may need to constrain a list of elements which can be selected by users. Then you can use __ElementListPickerDialog__.
 
 ```javascript
@@ -244,6 +246,8 @@ dlg.done(function (buttonId, selected) {
     }
 }); 
 ```
+
+![ElementListPickerDialog](https://github.com/staruml/staruml-dev-docs/blob/master/images/ElementListPickerDialog.png?raw=true)
 
 ## Toast
 
