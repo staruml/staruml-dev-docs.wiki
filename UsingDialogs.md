@@ -27,7 +27,6 @@ __Element Dialogs__
 
 * Element Picker Dialog
 * Element List Picker Dialog
-* Element List Editor Dialog
 
 __Toast__
 
@@ -231,7 +230,7 @@ dlg.done(function (buttonId, selected) {
 }); 
 ```
 
-Or, sometimes, you may need to constrain a list of elements which can be selected by users. Then you can use __ElementListPickerDialog__.
+Or, you may need to constrain a list of elements which can be selected by users. Then you can use __ElementListPickerDialog__.
 
 ```javascript
 var Repository = app.getModule('core/Repository'),
@@ -246,3 +245,14 @@ dlg.done(function (buttonId, selected) {
 }); 
 ```
 
+## Toast
+
+__Toast__ is a way to show a short message in some seconds. It appears on the top of diagram area and disappears automatically after some seconds.
+
+```javascript
+var Toast = app.getModule('ui/Toast');
+
+Toast.error("This is an error message"); // Red color
+Toast.warning("This is a warning message"); // Yellow color
+Toast.info("This is an info message"); // Black color
+``
