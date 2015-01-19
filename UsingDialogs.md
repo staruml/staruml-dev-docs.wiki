@@ -215,3 +215,34 @@ dlg.done(function (buttonId, font) {
     }
 });
 ```
+
+## Element Dialogs
+
+If you need to ask users to pick an model element, __ElementPickerDialog__ can be used as follow:
+
+```javascript
+var ElementPickerDialog = app.getModule('dialogs/ElementPickerDialog');
+
+var dlg = ElementPickerDialog.showDialog("Select a Class", null, type.UMLClass);
+dlg.done(function (buttonId, selected) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log("You selected: ", selected);
+    }
+}); 
+```
+
+Or, sometimes, you may need to constrain a list of elements which can be selected by users. Then you can use __ElementListPickerDialog__.
+
+```javascript
+var Repository = app.getModule('core/Repository'),
+    ElementListPickerDialog = app.getModule('dialogs/ElementListPickerDialog');
+
+var classes = Repository.select("@UMLClass");
+var dlg = ElementListPickerDialog.showModal("Select a set of Class", classes);
+dlg.done(function (buttonId, selected) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log("You selected: ", selected);
+    }
+}); 
+```
+
