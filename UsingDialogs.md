@@ -2,38 +2,42 @@
 
 In this chapter, we're going to learn how to use dialogs. StarUML provides the following Dialogs:
 
-__File-related Dialogs__
+__File Dialogs__
 
 * Open Dialog
 * Save Dialog
 
-__Message-related Dialogs__
+__Message Dialogs__
 
 * Error Dialog
 * Alert Dialog
 * Info Dialog
-* Simple Dialog
-* Toast
 
-__Input-related Dialogs__
+__Input Dialogs__
 
+* Confirm Dialog
 * Text Dialog
 * Select Radio Dialog
 * Select Dropdown Dialog
 * Color Dialog
 * Font Dialog
 
-__Element-related Dialogs__
+__Element Dialogs__
 
 * Element Picker Dialog
 * Element List Picker Dialog
 * Element List Editor Dialog
 
-## File-related Dialogs
+__Toast__
 
-You can use __Open Dialog__ and __Save Dialog__ to allow users to choose files or directories. To show the Dialogs, use __FileSystem__ module. Please refer to [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/index.html) for full specification of API.
+* info
+* warning
+* error
 
-### Open Dialog
+## File Dialogs
+
+You can use __Open Dialog__ and __Save Dialog__ to allow users to choose files or directories.
+File-related Dialogs are defined in __FileSystem__ module. Please refer to [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/index.html) for full specification of API.
 
 Following is an example of __Open Dialog__ for choosing a text `*.txt` file.
 
@@ -53,8 +57,6 @@ FileSystem.showOpenDialog(false, false, "Select a text file...", null, ["txt"], 
 });
 ```
 
-### Save Dialog
-
 Following is an example of __Save Dialog__ for getting a file name.
 
 ```javascript
@@ -72,3 +74,25 @@ FileSystem.showSaveDialog("Save text as...", null, "Untitled.txt", function (err
     }
 });
 ```
+
+## Message Dialogs
+
+To show message Dialogs, use __Dialogs__ module.
+
+```javascript
+var Dialogs = app.getModule('dialogs/Dialogs');
+```
+
+There are three types of message Dialogs to show error, alert, and info.
+
+```javascript
+// Error Dialog
+Dialogs.showErrorDialog("This is error message.");
+
+// Alert Dialog
+Dialogs.showAlertDialog("This is alert message.");
+
+// Info Dialog
+Dialogs.showInfoDialog("This is info message.");
+```
+
