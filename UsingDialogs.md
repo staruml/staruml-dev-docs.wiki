@@ -15,8 +15,9 @@ __Message Dialogs__
 
 __Input Dialogs__
 
+* Input Dialog (_single line text_)
+* Text Dialog (_multi line text_)
 * Confirm Dialog
-* Text Dialog
 * Select Radio Dialog
 * Select Dropdown Dialog
 * Color Dialog
@@ -94,5 +95,70 @@ Dialogs.showAlertDialog("This is alert message.");
 
 // Info Dialog
 Dialogs.showInfoDialog("This is info message.");
+```
+
+All showing Dialogs are not synchronous call. So if you want to do something when user press OK button, you need to use callback function.
+
+```javascript
+var dlg = Dialogs.showInfoDialog("This is info message.");
+dlg.done(function () {
+    console.log("done.");
+});
+```
+
+## Input Dialogs
+
+```javascript
+var dlg = Dialogs.showInputDialog("Enter your name.");
+dlg.done(function (buttonId, text) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log("Your name is", text);
+    } else {
+        // User canceled
+    }
+});
+```
+
+```javascript
+var dlg = Dialogs.showTextDialog("Enter your biography.", "Edit here...");
+dlg.done(function (buttonId, text) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log("Your bio is", text);
+    } else {
+        // User canceled
+    }
+});
+```
+
+```javascript
+var options = [
+    { text: "First", value: 1 },
+    { text: "Second", value: 2 },
+    { text: "Third", value: 3 }
+];
+var dlg = Dialogs.showSelectRadioDialog("Select one of the following items.", options);
+dlg.done(function (buttonId, selected) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log(selected);
+    } else {
+        // User canceled
+    }
+});
+```
+
+```javascript
+var options = [
+    { text: "First", value: 1 },
+    { text: "Second", value: 2 },
+    { text: "Third", value: 3 }
+];
+var dlg = Dialogs.showSelectDropdownDialog("Select one of the following items.", options);
+dlg.done(function (buttonId, selected) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log(selected);
+    } else {
+        // User canceled
+    }
+});
 ```
 
