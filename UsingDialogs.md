@@ -239,7 +239,7 @@ var Repository = app.getModule('core/Repository'),
     ElementListPickerDialog = app.getModule('dialogs/ElementListPickerDialog');
 
 var classes = Repository.select("@UMLClass");
-var dlg = ElementListPickerDialog.showModal("Select a set of Class", classes);
+var dlg = ElementListPickerDialog.showDialog("Select a set of Class", classes);
 dlg.done(function (buttonId, selected) {
     if (buttonId === Dialogs.DIALOG_BTN_OK) {
         console.log("You selected: ", selected);
