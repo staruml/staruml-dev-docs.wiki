@@ -82,7 +82,7 @@ console.log(association instanceof type.UMLAssociation); // true
 console.log(bookView instanceof type.UMLClassView); // true
 ```
 
-## Retrieving elements by queries
+## Retrieving elements by query
 
 Accessing elements from the top-level project is very inconvenient and tedious. How can we get all elements of `UMLClass` type? To retrieve elements easily, StarUML provides a very simple query expression. In order to query elements we first need a __Repository__ module.
 
