@@ -255,4 +255,4 @@ var Toast = app.getModule('ui/Toast');
 Toast.error("This is an error message"); // Red color
 Toast.warning("This is a warning message"); // Yellow color
 Toast.info("This is an info message"); // Black color
-``
+```
