@@ -174,3 +174,29 @@ dlg.done(function (buttonId, selected) {
 });
 ```
 
+```javascript
+var dlg = Dialogs.showColorDialog("#ff0000"); // Initial color is red (#ff0000).
+dlg.done(function (buttonId, color) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log(color);
+    } else {
+        // User canceled
+    }
+});
+```
+
+```javascript
+var font = {
+    face: "Helvetica",
+    size: 20,
+    color: "#ff0000"
+};
+var dlg = Dialogs.showFontDialog(font);
+dlg.done(function (buttonId, font) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log(font);
+    } else {
+        // User canceled
+    }
+});
+```
