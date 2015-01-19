@@ -52,4 +52,13 @@ DiagramManager.selectInDiagram(view1);
 
 ## Listening selection changed event
 
-> TODO...
+Now we will show how to listen and handle a selection change event. An array of selected model elements and an array of selected view elements are passed to the second and the third parameters respectively to the callback function.
+
+```javascript
+var SelectionManager = app.getModule('engine/SelectionManager');
+
+$(SelectionManager).on('selectionChanged', function (evt, models, views) {
+    console.log("Selected number of model elements: ", models.length);
+    console.log("Selected number of view elements: ", views.length);
+});
+```
