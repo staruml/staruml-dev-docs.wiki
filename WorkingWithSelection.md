@@ -20,9 +20,35 @@ var selectedModels = SelectionManager.getSelectedModels();
 var selected = SelectionManager.getSelected(); // === selectedModels[0]
 ```
 
-## Enforce to select particular elements
+## Enforcing to select particular elements
 
-> TODO...
+To select a model element in __Explorer__, use __ModelExplorerView__ module. (Assume that `Book.mdj` used in [Accessing Elements](AccessingElements) were loaded)
+
+```javascript
+var Repository = app.getModule('core/Repository'),
+    ModelExplorerView = app.getModule('explorer/ModelExplorerView');
+
+var book = Repository.select("Model::Book")[0];
+
+ModelExplorerView.select(book);
+```
+
+To scroll automatically so as to show the element, pass `true` value as the second parameter.
+
+```javascript
+ModelExplorerView.select(book, true);
+```
+To select a view element in diagram, use __DiagramManager__ module. You can find more functions about selection in [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/index.html).
+
+```javascript
+var Repository = app.getModule('core/Repository'),
+    DiagramManager = app.getModule('diagrams/DiagramManager');
+
+var diagram = Repository.select("@Diagram")[0];
+var view1 = diagram.ownedViews[0];
+
+DiagramManager.selectInDiagram(view1);
+```
 
 ## Listening selection changed event
 
