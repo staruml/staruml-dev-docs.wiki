@@ -31,7 +31,7 @@ __Element-related Dialogs__
 
 ## File-related Dialogs
 
-You can use __Open Dialog__ and __Save Dialog__ to allow users to choose files or directories.
+You can use __Open Dialog__ and __Save Dialog__ to allow users to choose files or directories. To show the Dialogs, use __FileSystem__ module. Please refer to [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/index.html) for full specification of API.
 
 ### Open Dialog
 
