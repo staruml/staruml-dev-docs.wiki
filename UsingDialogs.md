@@ -131,6 +131,18 @@ dlg.done(function (buttonId, text) {
 ```
 
 ```javascript
+var dlg = Dialogs.showConfirmDialog("Are you sure?");
+dlg.done(function (buttonId) {
+    if (buttonId === Dialogs.DIALOG_BTN_OK) {
+        console.log("OK");
+    } else {
+        // User canceled
+    }
+});
+```
+
+
+```javascript
 var options = [
     { text: "First", value: 1 },
     { text: "Second", value: 2 },
