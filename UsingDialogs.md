@@ -15,8 +15,8 @@ __Message Dialogs__
 
 __Input Dialogs__
 
-* Input Dialog (_single line text_)
-* Text Dialog (_multi line text_)
+* Input Dialog (single line text)
+* Text Dialog (multi line text)
 * Confirm Dialog
 * Select Radio Dialog
 * Select Dropdown Dialog
@@ -108,6 +108,10 @@ dlg.done(function () {
 
 ## Input Dialogs
 
+Here are code examples to show dialogs to get user inputs.
+
+__Input Dialog__ (single line text)
+
 ```javascript
 var dlg = Dialogs.showInputDialog("Enter your name.");
 dlg.done(function (buttonId, text) {
@@ -118,6 +122,8 @@ dlg.done(function (buttonId, text) {
     }
 });
 ```
+
+__Text Dialog__ (multi line text)
 
 ```javascript
 var dlg = Dialogs.showTextDialog("Enter your biography.", "Edit here...");
@@ -130,6 +136,8 @@ dlg.done(function (buttonId, text) {
 });
 ```
 
+__Confirm Dialog__
+
 ```javascript
 var dlg = Dialogs.showConfirmDialog("Are you sure?");
 dlg.done(function (buttonId) {
@@ -141,6 +149,7 @@ dlg.done(function (buttonId) {
 });
 ```
 
+__Select Radio Dialog__
 
 ```javascript
 var options = [
@@ -158,6 +167,8 @@ dlg.done(function (buttonId, selected) {
 });
 ```
 
+__Select Dropdown Dialog__
+
 ```javascript
 var options = [
     { text: "First", value: 1 },
@@ -174,6 +185,8 @@ dlg.done(function (buttonId, selected) {
 });
 ```
 
+__Color Dialog__
+
 ```javascript
 var dlg = Dialogs.showColorDialog("#ff0000"); // Initial color is red (#ff0000).
 dlg.done(function (buttonId, color) {
@@ -184,6 +197,8 @@ dlg.done(function (buttonId, color) {
     }
 });
 ```
+
+__Font Dialog__
 
 ```javascript
 var font = {
