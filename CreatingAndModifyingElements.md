@@ -85,13 +85,57 @@ Call `createModelAndView` function of __Factory__ to create a diagram with the f
   * `modelInitializer` : A function to initialize the created model element.
   * `viewInitializer` : A function to initialize the created view element.
   * `x1`, `y1`, `x2`, `y2` : Rectangle coordinate to initialize position and size of the created view element.
-  * `tailView`, `headView` : 
-  * `tailModel`, and `headModel` :
+  * `tailView`, `headView` : If you try to create a relationship (e.g. `UMLAssociation`), the created view element connects these two view elements `tailView` and `headView`.
+  * `tailModel`, and `headModel` : If you try to create a relationship, the created model element connects these two model elements `tailModel` and `headModel`.
   * `containerView` : A view element where the created view element to be contained.
+
+The function `createModelAndView` returns the created view element, so you need to get the create model element by accessing `model` field. (e.g. `classView1.model`). Following code will create two classes and a association connecting the two classes.
 
 ```javascript
 // Create a UMLClass and UMLClassView
-var class1 = Factory.createModelAndView("UMLClass", diagram1._parent, diagram1, { x1: 300, y1: 300, x2: 400, y2: 400 });
+var options1 = {
+    x1: 100,
+    y1: 100,
+    x2: 200,
+    y2: 200
+};
+var classView1 = Factory.createModelAndView("UMLClass", diagram1._parent, diagram1, options1);
+
+// Create another UMLClass and UMLClassView
+var options2 = {
+    x1: 400,
+    y1: 100,
+    x2: 500,
+    y2: 200
+};
+var classView2 = Factory.createModelAndView("UMLClass", diagram1._parent, diagram1, options2);
+
+// Create an association connecting the two classes
+var options3 = {
+    tailView: classView1,
+    headView: classView2,
+    tailModel: classView1.model,
+    headModel: classView2.model
+};
+var assoView = Factory.createModelAndView("UMLAssociation", diagram1._parent, diagram1, options3);
 ```
 
 ### Creating a view element of an existing model element
+
+Call `createViewOf` function of __Factory__ to create a view element of an existing model element the following three parameters:
+
+1. `model` : A model element referenced by the created view element.
+3. `diagram` : A diagram element where the created view element to be contained.
+4. `options` (optional) : An object containing the below options.
+  * `viewInitializer` : A function to initialize the created view element.
+  * `x`, `y` : Position of the created view element.
+  * `containerView` : A view element where the created view element to be contained.
+
+```javascript
+var options = {
+    x: 500,
+    y: 500,
+};
+Factory.createViewOf(classView1.model, diagram1, options);
+```
+You will see the one more class view element at (500, 500).
