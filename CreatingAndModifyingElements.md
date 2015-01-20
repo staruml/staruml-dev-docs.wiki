@@ -63,6 +63,15 @@ var model1 = Factory.createModel("UMLModel", project);
 
 // Create a UMLClassDiagram as a child of the model
 var diagram1 = Factory.createDiagram("UMLClassDiagram", model1);
+
+// Create a UMLClassDiagram with options
+var options = {
+    diagramInitializer: function (dgm) {
+        dgm.name = "MyDiagram";
+        dgm.defaultDiagram = true;
+    }
+};
+var diagram2 = Factory.createDiagram("UMLClassDiagram", model1, options);
 ```
 
 ### Creating a model element and a view element at once
