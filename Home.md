@@ -6,7 +6,7 @@ This documentation is for developing extensions for StarUML 2.
 * [Getting Started](GettingStarted)
 * [Global Variables](GlobalVariables)
 * [Accessing Elements](AccessingElements)
-* Creating and Modifying Elements (_to be written_)
+* [Creating and Modifying Elements](CreatingAndModifyingElements)
 * [Adding Commands and Menus](AddingCommandsAndMenus)
 * [Working with Selection](WorkingWithSelection)
 * Working with File System (_to be written_)
