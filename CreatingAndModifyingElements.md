@@ -10,12 +10,13 @@ To create a model element, use __Factory__ module.
 var Factory = app.getModule("engine/Factory");
 ```
 
-Call `createModel` function of __Factory__ with parameters.
+Call `createModel` function of __Factory__ to create a model element with the following four parameters:
 
-Possible options
-* `precondition`
-* `modelInitializer`
-
+1. `id` : ID of Factory function. To see the full ID list, execute `Factory.getModelIds()`.
+2. `parent` : A parent element where the created element to be contained.
+3. `field` (optional) : Field name of the parent element (default is `ownedElements`).
+4. `options` (optional) : An object containing the below options.
+  * `modelInitializer` : A function to initialize the created model element.
 
 ```javascript
 // Get a reference to top-level project
@@ -31,7 +32,7 @@ var class1 = Factory.createModel("UMLClass", model1);
 // Create a UMLAttribute element and add to the field 'attributes' of the class
 var attr1 = Factory.createModel("UMLAttribute", class1, 'attributes');
 
-// Create a second UMLClass with options
+// Create a UMLClass with options
 var options = {
     modelInitializer: function (elem) {
         elem.name = "MyClass";
@@ -45,9 +46,12 @@ You can see the created elements in __Explorer__ and undo and redo are available
 
 ### Creating a diagram
 
-Possible options
-* `precondition`
-* `diagramInitializer`
+Call `createDiagram` function of __Factory__ to create a diagram with the following three parameters:
+
+1. `id` : ID of Factory function. To see the full ID list, execute `Factory.getDiagramIds()`.
+2. `parent` : A parent element where the created diagram to be contained.
+3. `options` (optional) : An object containing the below options.
+  * `diagramInitializer` : A function to initialize the created diagram.
 
 ```javascript
 // Get a reference to top-level project
@@ -63,15 +67,18 @@ var diagram1 = Factory.createDiagram("UMLClassDiagram", model1);
 
 ### Creating a model element and a view element at once
 
-Possible options
-* `precondition`
-* `modelInitializer`
-* `viewInitializer`
-* `x1`
-* `y1`
-* `x2`
-* `y2`
-* `containerView`
+Call `createModelAndView` function of __Factory__ to create a diagram with the following four parameters:
+
+1. `id` : ID of Factory function. To see the full ID list, execute `Factory.getModelAndViewIds()`.
+2. `parent` : A parent element where the created model element to be contained.
+3. `diagram` : A diagram element where the created view element to be contained.
+4. `options` (optional) : An object containing the below options.
+  * `modelInitializer` : A function to initialize the created model element.
+  * `viewInitializer` : A function to initialize the created view element.
+  * `x1`, `y1`, `x2`, `y2` : Rectangle coordinate to initialize position and size of the created view element.
+  * `tailView`, `headView` : 
+  * `tailModel`, and `headModel` :
+  * `containerView` : A view element where the created view element to be contained.
 
 ```javascript
 // Create a UMLClass and UMLClassView
@@ -79,4 +86,3 @@ var class1 = Factory.createModelAndView("UMLClass", diagram1._parent, diagram1, 
 ```
 
 ### Creating a view element of an existing model element
-
