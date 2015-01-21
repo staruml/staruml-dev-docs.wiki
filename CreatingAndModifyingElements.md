@@ -1,5 +1,8 @@
 # Creating and Modifying Elements
 
+In this chapter, we're goint to learn how to create elements and modify elements.
+The most important is that you __should not__ create or modify elements directly like `var class1 = new UMLClass()` or `class1.name = "New Name"` because all changes should be supported by undo and redo.
+
 ## Creating elements
 
 ### Creating a model element
@@ -139,3 +142,4 @@ var options = {
 Factory.createViewOf(classView1.model, diagram1, options);
 ```
 You will see the one more class view element at (500, 500).
+
