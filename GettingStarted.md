@@ -61,7 +61,7 @@ define(function (require, exports, module) {
 
 If you finished editing `main.js`, then just restart StarUML. However, restarting whenever you modified codes is very tedious. So, just reload by pressing `Ctrl+R` (`Cmd+R` for Mac) or selecting __Debug > Reload__ menu item.
 
-    NOTE: Sometimes adding menu items may not affected by reloading. Then, you need to restart.
+> NOTE: Sometimes adding menu items may not affected by reloading. Then, you need to restart.
 
 It is useful to use __DevTools__ to debug an extension. To open __DevTools__, select __Debug > Show DevTools__. You can see all console errors and logs.
 
