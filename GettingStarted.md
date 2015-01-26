@@ -51,7 +51,7 @@ define(function (require, exports, module) {
     var CMD_HELLOWORLD = "tools.helloworld";
     CommandManager.register("Hello World", CMD_HELLOWORLD, handleHelloWorld);
 
-    // Add HellWorld menu item (Tools > Hello World)
+    // Add HelloWorld menu item (Tools > Hello World)
     var menu = MenuManager.getMenu(Commands.TOOLS);
     menu.addMenuItem(CMD_HELLOWORLD);
 });
