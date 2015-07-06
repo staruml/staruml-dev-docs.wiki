@@ -1,6 +1,6 @@
 # Working with Selection
 
-In this chapter, we're going to learn how to get selected elements, enforce to select elements, and do something by listening to selection changed events.
+In this chapter, we're going to learn how to get selected elements, force the selection of elements, and do something by listening to selection changed events.
 
 ## Getting selected elements
 
@@ -20,7 +20,7 @@ var selectedModels = SelectionManager.getSelectedModels();
 var selected = SelectionManager.getSelected(); // === selectedModels[0]
 ```
 
-## Enforcing to select particular elements
+## Forcing the selection of particular elements
 
 To select a model element in __Explorer__, use __ModelExplorerView__ module. (Assume that `Book.mdj` used in [Accessing Elements](AccessingElements) were loaded)
 
