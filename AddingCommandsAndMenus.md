@@ -217,7 +217,7 @@ Click mouse right click on diagram area, you will see the added menu item in the
 
 ### Adding a new Context Menu
 
-Even StarUML allows to add a new Context Menu for a specific HTML element. In here, instead of adding new HTML element we will use an existing HTML element, __StatusBar__, which don't have any __Context Menu__.
+Even StarUML allows to add a new Context Menu for a specific HTML element. In here, instead of adding new HTML element we will use an existing HTML element, __StatusBar__, which doesn't have any __Context Menu__.
 
 __StatusBar__ is defined as a DIV element like as `<div id="statusbar" ...></div>`. You can find in __Elements__ tab of __DevTools__ (__Debug > Show DevTools__). We can add a new Context Menu having only one menu item for __StatusBar__ as follow:
 
