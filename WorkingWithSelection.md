@@ -1,6 +1,6 @@
 # Working with Selection
 
-In this chapter, we're going to learn how to get selected elements, enforce to select elements, and do something by listening selection changed events.
+In this chapter, we're going to learn how to get selected elements, enforce to select elements, and do something by listening to selection changed events.
 
 ## Getting selected elements
 
