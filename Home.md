@@ -16,3 +16,4 @@ This documentation is for developing extensions for StarUML 2.
 * [Using Dialogs](UsingDialogs)
 * Extending User Interfaces (_to be written_)
 * Connecting with Node.js (_to be written_)
+  * sample code: https://github.com/niklauslee/staruml-simple-node
