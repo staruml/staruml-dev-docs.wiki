@@ -10,7 +10,7 @@ Users can select elements in a diagram or in __Explorer__. Sometimes we may need
 var SelectionManager = app.getModule('engine/SelectionManager');
 ```
 
-Before to get detail, we need to distinguish between __selected views__ and __selected models__. If you select the __Book__ class in a diagram, then there are a selected view (`UMLClassView`) and a selected model (`UMLClass`). If you select the __Author__ class in __Explorer__, then there is a selected model (`UMLClass`) and no selected views.
+We need to distinguish between __selected views__ and __selected models__. If you select the __Book__ class in a diagram, then there is a selected view (`UMLClassView`) and a selected model (`UMLClass`). If you select the __Author__ class in __Explorer__, then there is a selected model (`UMLClass`) and no selected views.
 
 We can access to selected elements using __SelectionManager__ as following:
 
