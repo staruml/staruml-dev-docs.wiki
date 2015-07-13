@@ -143,3 +143,31 @@ Factory.createViewOf(classView1.model, diagram1, options);
 ```
 You will see the one more class view element at (500, 500).
 
+### Adding tags to an element
+
+If you want to extend an element with additional tags, create tags by calling `createModel` function with `Tag` parameter of __Factory__. There are five kinds of Tag: String, Number, Boolean, Reference, and Hidden. Hidden tags are not shown in diagrams, but other tags are shown as properties. (Check __Format > Show Property__ menu). Following code will create a string tag to the selected element.
+
+```javascript
+var Core = app.getModule("core/Core");
+var Factory = app.getModule("engine/Factory");
+var Repository = app.getModule("core/Repository");
+var SelectionManager = app.getModule("engine/SelectionManager");
+
+// Get a selected element
+var selected = SelectionManager.getSelected();
+
+// Options for creating a tag
+var options = {
+    modelInitializer: function (tag) {
+        tag.name = "Tag1";
+        tag.kind = Core.TK_STRING; // or TK_BOOLEAN, TK_NUMBER, TK_REFERENCE, TK_HIDDEN
+        tag.value = "String Value...";
+        // tag.checked = true; // for TK_BOOLEAN
+        // tag.number = 100; // for TK_NUMBER
+        // tag.reference = ...; // for TK_REFERENCE
+    }
+};
+
+// Create a tag to the selected element
+var tag1 = Factory.createModel("Tag", selected, 'tags', options);
+```
