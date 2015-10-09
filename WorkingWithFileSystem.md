@@ -39,3 +39,29 @@ FileUtils.writeText(file, text, true)
         console.error(err);
     });
 ```
+
+## Creating a directory
+
+```javascript
+var directory = FileSystem.getDirectoryForPath("/Users/niklaus/my-dir");
+directory.create();
+```
+
+## Listing contents in a directory
+
+```javascript
+var directory = FileSystem.getDirectoryForPath("/Users/niklaus");
+directory.getContents(function (err, contents) {
+    if (!err) {
+        for (var i = 0; i < contents.length; i++) {
+            if (contents[i].isDirectory) {
+                console.log("DIR: " + contents[i].name);
+            } else {
+                console.log("FILE: " + contents[i].name);
+            }
+        }
+    } else {
+        console.error(err);
+    }
+});
+```
