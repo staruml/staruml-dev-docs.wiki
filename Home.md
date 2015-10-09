@@ -11,7 +11,7 @@ This documentation is for developing extensions for StarUML 2.
 * [Creating and Modifying Elements](CreatingAndModifyingElements)
 * [Adding Commands and Menus](AddingCommandsAndMenus)
 * [Working with Selection](WorkingWithSelection)
-* Working with File System (_to be written_)
+* [Working with File System](WorkingWithFileSystem)
 * Defining Preferences (_to be written_)
 * [Using Dialogs](UsingDialogs)
 * Extending User Interfaces (_to be written_)
