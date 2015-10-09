@@ -26,6 +26,8 @@ FileUtils.readAsText(file)
 
 ## Writing text to a local file
 
+Writing to a file is similar to the reading. First, you also need to create a file object with full pathname and prepare string object to write. And then, you can write the string into a local file by calling `FileUtils.writeText` function. The first parameter is the file object and the second parameter is the string object. The third parameter indicates whether or not `CONTENTS_MODIFIED` errors should be ignored (In most cases, just pass `true`).
+
 ```javascript
 var file = FileSystem.getFileForPath("/Users/niklaus/my-new-file.txt");
 var text = "First line\nSecond line\nThird line...";
