@@ -41,30 +41,31 @@ var javaPreferences = {
 PreferenceManager.register(preferenceId, "Java", javaPreferences);
 ```
 
-As shown in the above example, a preference schema have a _unique ID_ and a set of _preference items_. You can register a preference schema by `PreferenceManager.register` function with the unique ID, name to shown in __Preference Dialog__, and a JavaScript object defining preference items.
+This preference schema will be shown in __Preferences Dialog__ as the below image.
 
-A preference item have the following properties.
+![PreferenceDialog](https://github.com/staruml/staruml-dev-docs/blob/master/images/PreferenceDialog.png?raw=true)
 
-* `key` : Unique identifier of preference item. It should be unique in all of the preference schemas.
-* `text` : Name of preference item. This will be shown in __Preference Dialog__ instead of `key`.
-* `description` : Short description of preference item.
-* `type` : Type of preference item.
-* `default` : Default value of preference item.
-* `width` : Width of widget for preference item in __Preference Dialog__. 
-* `options` : Options for `Combo` or `Dropdown` preference items.
+As shown in the above example, a preference schema have a _unique ID_ and a set of _preference items_. You can register a preference schema by `PreferenceManager.register` function with the unique ID, name to shown in __Preferences Dialog__, and a JavaScript object defining preference items.
 
+A preference item should have the following properties.
 
+* __key__ : Unique identifier of preference item. It should be unique in all of the preference schemas, so it's strongly recommend to include all the IDs of preference schema and section (e.g. `java.gen.useTab`, `java.gen.indentSpaces`).
+* __text__ : Name of preference item. It will be shown in __Preferences Dialog__ instead of `key`.
+* __description__ : Short description of preference item.
+* __type__ : Type of preference item. Available types will be described later.
+* __default__ : Default value of preference item.
+* __width__ _(optional)_ : Width of widget for preference item in __Preferences Dialog__. 
+* __options__ _(optional)_ : Options users can select one of. This property is mandatory for `Combo` or `Dropdown` preference items. This property should be defined as an array of objects having two fields: `value` and `text`. (e.g. `[ { value: 0, text: "female" }, { value: 1, text: "male" } ]` )
 
-Types of preference item.
+Available types of preference item are as follow.
 
-* Section
-* String
-* Check
-* Number
-* Combo
-* Dropdown
-* Color
-
+* __Section__ : Just for grouping preference items, so it has no actual preference value.
+* __String__ : Allows users can edit a text (a string value).
+* __Check__ : Allows users can check or uncheck (a boolean value).
+* __Number__ : Allows users can edit a number value (an integer value).
+* __Combo__ : Allows users can edit or select a value from the defined options.
+* __Dropdown__ : Allows users can select from the defined options.
+* __Color__ : Allows users can select a color value. This type of preference item allow to set `default` property value to `null`. It means nothing selected. Additionally, allow to define `defaultButton` property like as `defaultButton: { text: "Use Default Color" }`. When it defined, a button is shown in front of color widget in __Preferences Dialog__ and changes to default color when it pressed.
 
 ## Reading preference values
 
