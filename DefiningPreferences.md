@@ -69,6 +69,12 @@ Available types of preference item are as follow.
 
 ## Reading preference values
 
+You can read value of a particular preference item by calling `get` function with key of the preference item. It returns user selected value or default value. If passed undefined key, it returns `null` value.
+
+```javascript
+PreferenceManager.get("java.gen.useTab"); // false
+PreferenceManager.get("java.gen.indentSpaces"); // 4
+PreferenceManager.get("java.gen.undefined-item"); // null
+```
 
 ## Writing preference values
-
