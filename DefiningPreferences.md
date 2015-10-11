@@ -13,6 +13,9 @@ var PreferenceManager = app.getModule("core/PreferenceManager");
 Before we get in detail, it's better to take a look at an example. Following is a part of preference schema of [Java extension](https://github.com/staruml/Java).
 
 ```javascript
+var AppInit           = app.getModule("utils/AppInit"),
+    PreferenceManager = app.getModule("core/PreferenceManager");
+
 var preferenceId = "java";
 
 var javaPreferences = {
@@ -38,14 +41,16 @@ var javaPreferences = {
 
 ...
 
-PreferenceManager.register(preferenceId, "Java", javaPreferences);
+AppInit.htmlReady(function () {
+    PreferenceManager.register(preferenceId, "Java", javaPreferences);
+});
 ```
 
 This preference schema will be shown in __Preferences Dialog__ as the below image.
 
 ![PreferenceDialog](https://github.com/staruml/staruml-dev-docs/blob/master/images/PreferenceDialog.png?raw=true)
 
-As shown in the above example, a preference schema have a _unique ID_ and a set of _preference items_. You can register a preference schema by `PreferenceManager.register` function with the unique ID, name to shown in __Preferences Dialog__, and a JavaScript object defining preference items.
+As shown in the above example, a preference schema have a _unique ID_ and a set of _preference items_. You can register a preference schema by `PreferenceManager.register` function with the unique ID, name to shown in __Preferences Dialog__, and a JavaScript object defining preference items. We strongly recommend to register a preference schema inside `AppInit.htmlReady` so as to guarantee that the schema is registered exactly once when application is started.
 
 A preference item should have the following properties.
 
