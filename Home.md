@@ -12,7 +12,7 @@ This documentation is for developing extensions for StarUML 2.
 * [Adding Commands and Menus](AddingCommandsAndMenus)
 * [Working with Selection](WorkingWithSelection)
 * [Working with File System](WorkingWithFileSystem)
-* Defining Preferences (_to be written_)
+* [Defining Preferences](DefiningPreferences)
 * [Using Dialogs](UsingDialogs)
 * Connecting with Node.js (_to be written_)
   * sample code: https://github.com/niklauslee/staruml-simple-node
