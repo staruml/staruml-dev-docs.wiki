@@ -51,7 +51,7 @@ directory.create();
 
 ## Listing contents in a directory
 
-If you need to get all contents of a particular directory, you can get an array object by calling `getContents` method. The `contents` passed to the callback function is a array of __FileSystemEntry__ object which is a super-class of __File__ and __Directory__ classes. For more fields and methods, please refer to API documentation.
+If you need to get all contents of a particular directory, you can get an array object by calling `getContents` method. The `contents` passed to the callback function is a array of __FileSystemEntry__ object which is a super-class of __File__ and __Directory__ classes. For more fields and methods, please refer to [API Docs](http://starumldocs-7a0.kxcdn.com/2.0.0/api/index.html).
 
 ```javascript
 var directory = FileSystem.getDirectoryForPath("/Users/niklaus");
