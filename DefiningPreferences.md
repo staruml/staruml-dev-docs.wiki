@@ -83,3 +83,12 @@ PreferenceManager.get("java.gen.undefined-item"); // null
 ```
 
 ## Writing preference values
+
+You can also write value for a particular preference item by calling `set` function with key and value. Note that you have to pass value of correct type conform to the type of preference item. For example, do not pass string value to a preference item of __Check__ type.
+
+```javascript
+PreferenceManager.set("java.gen.useTab", true);
+PreferenceManager.set("java.gen.indentSpaces", 2);
+PreferenceManager.get("java.gen.useTab"); // true
+PreferenceManager.get("java.gen.indentSpaces"); // 2
+```
