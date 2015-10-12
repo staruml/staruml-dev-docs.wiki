@@ -1,8 +1,6 @@
 StarUML Developer's Guide
 =========================
 
-(__This document is a work in progress__)
-
 This documentation is for developing extensions for StarUML 2.
 
 * [Getting Started](GettingStarted)
@@ -14,5 +12,4 @@ This documentation is for developing extensions for StarUML 2.
 * [Working with File System](WorkingWithFileSystem)
 * [Defining Preferences](DefiningPreferences)
 * [Using Dialogs](UsingDialogs)
-* Connecting with Node.js (_to be written_)
-  * sample code: https://github.com/niklauslee/staruml-simple-node
+* [Connecting with Node.js](ConnectingWithNodeJS)
