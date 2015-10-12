@@ -57,6 +57,8 @@ exports.init = init;
 
 ## Implementing the client-side module
 
+After defined Node-side module, you can define client-side module that is a proxy to access the registered functions in a Node-side domain. Remind that client-side module will be executed in CEF while Node-side module will be executed in Node.js. Below is an example client-side module for the Node-side module shown in the above.
+
 ```javascript
 define(function (require, exports, module) {
     "use strict";
@@ -84,3 +86,5 @@ define(function (require, exports, module) {
     logMemory();
 });
 ```
+
+It is a good coding convention to define client-side functions corresponding to the registered functions in the Node-module, so we defined `logMemory` function correspond to the `cmdGetMemory`. In `logMemory` function, execute the `cmdGetMemory` function using `simpleDomain.exec`. The arguments passed to the `exec` after the function name `"getMemory"` are passed as parameters to the `cmdGetMemory` in Node-side. Communication to the Node-side module is asynchronous, so you can get the results via callback functions. Actually, the returned object is JQuery's Promise object.
