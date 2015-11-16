@@ -171,3 +171,56 @@ var options = {
 // Create a tag to the selected element
 var tag1 = Factory.createModel("Tag", selected, 'tags', options);
 ```
+
+## Examples
+
+### Sequence Diagram
+
+Here is an example to create a Sequence Diagram including two Lifelines and a Message.
+
+```javascript
+var Factory = app.getModule("engine/Factory");
+var Repository = app.getModule("core/Repository");
+var project = Repository.select("@Project")[0];
+
+var model1 = Factory.createModel("UMLModel", project);
+
+// Create a Sequence Diagram
+var options = {
+    diagramInitializer: function (dgm) {
+        dgm.name = "MyDiagram";
+    }
+};
+var diagram1 = Factory.createDiagram("UMLSequenceDiagram", model1, options);
+
+// Create a Lifeline
+var options1 = {
+    x1: 50,
+    y1: 20,
+    x2: 50,
+    y2: 20
+};
+var lifelineView1 = Factory.createModelAndView("UMLLifeline", diagram1._parent, diagram1, options1);
+
+// Create another Lifeline
+var options2 = {
+    x1: 150,
+    y1: 20,
+    x2: 150,
+    y2: 20
+};
+var lifelineView2 = Factory.createModelAndView("UMLLifeline", diagram1._parent, diagram1, options2);
+
+// Create a Message connecting the above two Lifelines
+var options3 = {
+    x1: 50,
+    y1: 100,
+    x2: 150,
+    y2: 100,
+    tailView: lifelineView1,
+    headView: lifelineView2,
+    tailModel: lifelineView1.model,
+    headModel: lifelineView2.model
+};
+var messageView1 = Factory.createModelAndView("UMLMessage", diagram1._parent, diagram1, options3);
+```
