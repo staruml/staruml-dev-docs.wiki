@@ -13,3 +13,4 @@ This documentation is for developing extensions for StarUML 2.
 * [Defining Preferences](DefiningPreferences)
 * [Using Dialogs](UsingDialogs)
 * [Connecting with Node.js](ConnectingWithNodeJS)
+* [Registering to Extension Registry](RegisteringToExtensionRegistry)
