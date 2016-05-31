@@ -10,6 +10,8 @@ If you created your own extension and want to release the first version, then pl
 
 Create a `package.json` file. `name` field is a unique identifier for the extension. We recommend to combine your Github id and repository name. For example, if your Github id is `john` and the repository name is `sql-generator`, then `john.sql-generator` could be good for `name` field. `version` field has to be set carefully. Recommend to follow [Semantic Versioning](http://semver.org/).
 
+> Note that `name` field should be lowercase alpha-numeric name without spaces. It may include "." or "_" or "-" characters.
+
 Following is an example for Java extension.
 
 ```javascript
