@@ -79,7 +79,7 @@ var diagram2 = Factory.createDiagram("UMLClassDiagram", model1, options);
 
 ### Creating a model element and a view element at once
 
-Call `createModelAndView` function of __Factory__ to create a diagram with the following four parameters:
+Call `createModelAndView` function of __Factory__ to create a model element and a view element at once with the following four parameters:
 
 1. `id` : ID of Factory function. To see the full ID list, execute `Factory.getModelAndViewIds()`.
 2. `parent` : A parent element where the created model element to be contained.
