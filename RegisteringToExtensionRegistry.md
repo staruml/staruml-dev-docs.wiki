@@ -30,7 +30,7 @@ Following is an example for Java extension.
     },
     "license": "MIT",
     "engines": {
-        "staruml": ">=2.0.0"
+        "staruml": "^2.0.0"
     }
 }
 ```
