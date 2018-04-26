@@ -84,7 +84,7 @@ If you consider to distribute your extension to other users, you need to create 
     },
     "license": "MIT",
     "engines": {
-        "staruml": ">=2.0.0"
+        "staruml": "^2.0.0"
     }
 }
 ```
